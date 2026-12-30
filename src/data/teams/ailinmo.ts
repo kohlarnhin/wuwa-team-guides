@@ -4,20 +4,14 @@ export const ailinmo: Team = {
   id: 'ailinmo',
   name: '爱琳莫 · 震谐队',
   nickname: '爱琳莫',
-  tagline: '爱弥斯 + 琳奈 + 莫宁，约 25 秒一轮的震谐循环',
+  tagline: '约25秒一轮 · 稳定4R',
   members: ['aemeath', 'lynae', 'mornye'],
-  tags: ['震谐', '矩阵', '4R'],
-  stats: [
-    { label: '一轮', value: '约25秒' },
-    { label: '矩阵', value: '2分钟稳定4R' },
-    { label: '练度', value: '6+1 · 2+0 · 1链' },
-  ],
   builds: [
-    { char: 'aemeath', chain: '6链', weapon: '专武「永远的启明星」', energy: '115', energyNote: '5R需120+' },
-    { char: 'lynae', chain: '2链', weapon: '无专武', energy: '125–130', energyNote: '无专武' },
-    { char: 'mornye', chain: '1链', energy: '260' },
+    { char: 'aemeath', summary: '6链+专武', chain: '6链', weapon: '专武「永远的启明星」', energy: '115' },
+    { char: 'lynae', summary: '2链无专武', chain: '2链', weapon: '无专武', energy: '125–130' },
+    { char: 'mornye', summary: '1链', chain: '1链', energy: '260' },
   ],
-  buildNote: '共效为参考值。约25秒一轮，矩阵2分钟稳定4R。',
+  buildNote: '本攻略基于练度：爱弥斯6链+专武、琳奈2链无专武、莫宁1链。共效为参考值；约25秒一轮，矩阵2分钟稳定4R。',
   startup: {
     title: '启动轴',
     subtitle: '脱战4秒后开；不行就从莫宁 AAA 起',
@@ -145,8 +139,7 @@ export const ailinmo: Team = {
     '把地面E当莫宁起手',
   ],
   fiveR: {
-    conditions: ['首个R2在19秒内', '爱1链 · 琳1链 · 莫3链', '高共效：爱120–125+，琳130+'],
-    note: 'Karin 当前练度不追5R。',
+    conditions: ['首个R2需在19秒内', '爱弥斯1链、琳奈1链、莫宁3链', '共效较高：爱弥斯120–125+，琳奈130+'],
   },
   updatedAt: '2026-12-30',
 }

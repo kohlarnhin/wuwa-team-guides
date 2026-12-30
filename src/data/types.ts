@@ -7,13 +7,8 @@ export type SkillKey = 'A' | 'E' | 'R' | 'F'
 export interface Character {
   id: CharId
   name: string
-  /** 角色主题色（CSS 颜色），只用于描边、小点等点缀 */
-  color: string
   avatar: string
-  portrait: string
-  icons: Record<SkillKey | 'circuit' | 'intro' | 'outro', string>
-  /** 立绘中脸部中心的相对坐标（0–1）与展示缩放，用于裁切 hero */
-  face: { x: number; y: number; scale: number }
+  icons: Record<SkillKey, string>
 }
 
 interface TokenBase {
@@ -64,6 +59,8 @@ export interface Rotation {
 
 export interface MemberBuild {
   char: CharId
+  /** 简写，如「6链+专武」 */
+  summary: string
   chain: string
   weapon?: string
   energy: string
@@ -79,10 +76,9 @@ export interface Team {
   id: string
   name: string
   nickname: string
+  /** 卡片上的一句话，如「约25秒一轮 · 稳定4R」 */
   tagline: string
   members: CharId[]
-  tags: string[]
-  stats: { label: string; value: string }[]
   builds: MemberBuild[]
   buildNote?: string
   startup: Rotation
@@ -90,7 +86,6 @@ export interface Team {
   tips: string[]
   reasons: Reason[]
   mistakes: string[]
-  fiveR: { conditions: string[]; note: string }
+  fiveR: { conditions: string[]; note?: string }
   updatedAt: string
 }
-
