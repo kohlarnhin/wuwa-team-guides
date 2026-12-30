@@ -54,6 +54,33 @@ for (const name of engines) {
     if (!page.url().includes('#/team/ailinmo')) fail('点击卡片后地址不对：' + page.url())
     await checkText(page, '手法页')
 
+    // 按键说明：桌面悬停、触屏点按都能打开
+    const chip = page.locator('[data-testid=key-chip]:visible').first()
+    if (opts.hasTouch) await chip.tap()
+    else await chip.hover()
+    try {
+      await page.locator('[data-slot=popover-content]').waitFor({ state: 'visible', timeout: 3000 })
+      const tip = await page.locator('[data-slot=popover-content]').innerText()
+      if (!/重击A/.test(tip)) fail('按键说明内容不对：' + tip)
+    } catch {
+      fail('按键说明没有弹出')
+    }
+    await page.keyboard.press('Escape')
+    await page.locator('[data-slot=popover-content]').waitFor({ state: 'hidden', timeout: 3000 }).catch(() => fail('按键说明无法关闭'))
+    if (!page.url().includes('#/team/ailinmo') || page.url().includes('notes')) fail('点按键不应跳转页面')
+
+    // 步骤标记进度，并可重置
+    const row = page.locator('[data-testid=step-row]:visible').first()
+    await tap(row)
+    if ((await row.getAttribute('data-state')) !== 'done') fail('点击步骤后没有标记完成')
+    await tap(page.getByRole('button', { name: /重置.*进度/ }).first())
+    if ((await row.getAttribute('data-state')) !== 'idle') fail('重置后步骤状态没有清除')
+
+    // 站点图标
+    const icon = await page.evaluate(() => document.querySelector('link[rel=icon]')?.href)
+    if (!icon) fail('缺少 favicon')
+    else if ((await page.request.get(icon)).status() !== 200) fail('favicon 加载失败：' + icon)
+
     await tap(page.getByRole('link', { name: '说明', exact: true }))
     await expectVisible(page, '[data-testid=notes-view]', '说明页')
     await checkText(page, '说明页')
@@ -64,6 +91,15 @@ for (const name of engines) {
     await expectVisible(page, '[data-testid=team-card]', '后退回首页')
     await page.goForward()
     await expectVisible(page, '[data-testid=rotation-panel]:visible', '前进到手法页')
+
+    // 键盘 ←/→ 切换手法与说明（桌面）
+    if (!opts.hasTouch) {
+      await page.mouse.click(5, 5)
+      await page.keyboard.press('ArrowRight')
+      await expectVisible(page, '[data-testid=notes-view]', '按 → 进入说明页')
+      await page.keyboard.press('ArrowLeft')
+      await expectVisible(page, '[data-testid=rotation-panel]:visible', '按 ← 回到手法页')
+    }
 
     await tap(page.getByRole('link', { name: /下一页/ }))
     await expectVisible(page, '[data-testid=notes-view]', '「下一页」进入说明页')

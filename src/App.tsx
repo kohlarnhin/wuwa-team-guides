@@ -1,7 +1,6 @@
 import { Component, useLayoutEffect, type ReactNode } from 'react'
 import { HashRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
-import { SiteFooter, SiteHeader } from '@/components/SiteHeader'
-import { TooltipProvider } from '@/components/ui/tooltip'
+import { SiteFooter } from '@/components/SiteFooter'
 import { HomePage } from '@/pages/HomePage'
 import { TeamPage } from '@/pages/TeamPage'
 
@@ -25,7 +24,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | 
   render() {
     if (!this.state.error) return this.props.children
     return (
-      <main className="mx-auto max-w-[1100px] px-4 py-16 text-center sm:px-6">
+      <main className="mx-auto max-w-[1280px] px-4 py-16 text-center sm:px-6">
         <p className="text-sm text-neutral-600">页面加载出错了。</p>
         <div className="mt-4 flex justify-center gap-3 text-sm">
           <Link to="/" className="text-primary" onClick={() => this.setState({ error: null })}>
@@ -42,12 +41,13 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | 
 
 function AppRoutes() {
   const location = useLocation()
+  // 同一配队的「手法 / 说明」共用一个页面实例，切换时保留进度、不整块重挂
+  const boundaryKey = location.pathname.split('/').slice(0, 3).join('/')
   return (
-    <ErrorBoundary key={location.pathname}>
+    <ErrorBoundary key={boundaryKey}>
       <Routes location={location}>
         <Route path="/" element={<HomePage />} />
-        <Route path="/team/:id" element={<TeamPage view="guide" />} />
-        <Route path="/team/:id/notes" element={<TeamPage view="notes" />} />
+        <Route path="/team/:id/*" element={<TeamPage />} />
         <Route path="*" element={<HomePage />} />
       </Routes>
     </ErrorBoundary>
@@ -57,16 +57,13 @@ function AppRoutes() {
 export default function App() {
   return (
     <HashRouter>
-      <TooltipProvider delayDuration={150}>
-        <ScrollToTop />
-        <div className="flex min-h-svh flex-col">
-          <SiteHeader />
-          <div className="flex-1">
-            <AppRoutes />
-          </div>
-          <SiteFooter />
+      <ScrollToTop />
+      <div className="flex min-h-svh flex-col">
+        <div className="flex-1">
+          <AppRoutes />
         </div>
-      </TooltipProvider>
+        <SiteFooter />
+      </div>
     </HashRouter>
   )
 }
