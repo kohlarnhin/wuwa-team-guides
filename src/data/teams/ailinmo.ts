@@ -62,8 +62,8 @@ export const ailinmo: Team = {
           { t: 'key', key: 'A', hold: true, enhanced: true, label: '强化重击', hint: '机兵强化重击A' },
           { t: 'key', key: 'R', label: '二段R', hint: '二段大招' },
           { t: 'key', key: 'E', label: '切回机兵', hint: '二段R后按E切回机兵形态' },
-          { t: 'key', key: 'A', label: '连点普攻', hint: '一直点普攻，直到E图标变化' },
-          { t: 'key', key: 'E', label: '启明之音', hint: '图标变了按E：普通合击·启明之音，不是强化E' },
+          { t: 'key', key: 'A', label: '机兵普攻', hint: '点机兵普攻，直到E图标变化' },
+          { t: 'key', key: 'E', label: '切回人形', hint: '机兵普攻时盯E图标，图标变了就按E切回人形（普通合击·启明之音，不是强化E）' },
           { t: 'goto', text: '进入循环轴' },
         ],
       },
@@ -119,13 +119,13 @@ export const ailinmo: Team = {
           { t: 'key', key: 'A', hold: true, enhanced: true, label: '强化重击', hint: '机兵强化重击A' },
           { t: 'key', key: 'R', label: '二段R', hint: '二段大招' },
           { t: 'key', key: 'E', label: '切回机兵', hint: '二段R后按E切回机兵形态' },
-          { t: 'key', key: 'A', label: '连点普攻', hint: '一直点普攻，直到E图标变化' },
-          { t: 'key', key: 'E', label: '启明之音', hint: '图标变了按E：普通合击·启明之音，不是强化E' },
+          { t: 'key', key: 'A', label: '机兵普攻', hint: '点机兵普攻，直到E图标变化' },
+          { t: 'key', key: 'E', label: '切回人形', hint: '机兵普攻时盯E图标，图标变了就按E切回人形（普通合击·启明之音，不是强化E）' },
         ],
       },
     ],
     loopBack: '回到莫宁',
-    footer: '二段R后E切回机兵，连点普攻到E图标变再按E（普通合击，不是强化E），把同步率存到下一轮；循环比启动多一下人形A1',
+    footer: '二段R后：E切回机兵 → 点普攻到E图标变 → E切回人形（普通合击），把同步率存到下一轮；循环比启动多一下人形A1',
   },
   tips: [
     '爱弥斯变奏后点普攻直接是A3，点两下到A4再处决',
@@ -154,13 +154,14 @@ export const ailinmo: Team = {
     '同步率不够100就按E，放出来是普通合击',
     '琳奈没等两段伤害就跳，丢协奏',
     '机兵重击没打出去就按R2被吞',
-    '二段R后忘记切回机兵打完启明之音',
+    '二段R后忘记切回机兵、再E切回人形',
   ],
   fiveR: {
     conditions: ['首个R2需在19秒内', '爱弥斯1链、琳奈1链、莫宁3链', '共效较高：爱弥斯120–125+，琳奈130+'],
   },
   updatedAt: '2026-12-30',
 }
+
 
 
 
