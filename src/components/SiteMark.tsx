@@ -1,19 +1,19 @@
 import { cn } from '@/lib/utils'
 
-/** 站点标志：潮汐波纹 + 共鸣弧，与 favicon 同源 */
+/** 站点标志：鸣潮「共鸣声痕」上下镜像尖刺声波，与站点图标同源（由 art-src/make-icon.mjs 生成） */
 export function SiteMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" aria-hidden="true" className={cn('size-9 shrink-0', className)}>
-      <rect width="64" height="64" rx="15" fill="#EC7A30" />
-      <path d="M21 30a11 11 0 0 1 22 0" fill="none" stroke="#fff" strokeWidth="5.5" strokeLinecap="round" />
+      <rect width="64" height="64" rx="14" fill="#0a0a0a" />
+      <circle cx="32" cy="32" r="21" fill="none" stroke="#fff" strokeOpacity=".12" strokeWidth=".7" />
       <path
-        d="M11 41.5q5.25-8 10.5 0t10.5 0 10.5 0 10.5 0"
-        fill="none"
+        d="M7.5,30.9L11.88,30.9L14.53,30.02L16.02,30.9L17.46,27.05L18.9,30.9L20.28,25.13L22.04,30.9L23.42,24.02L24.46,30.3L25.94,24.32L27.54,30.52L28.7,19.39L30.6,29.98L32,11.5L33.71,30.33L35.19,17.24L36.46,30.66L37.38,23.7L39.64,30.21L40.39,24.88L42.1,30.6L43.74,25.41L44.86,30.9L46.91,27.05L47.7,30.9L49.85,30.02L52.13,30.9L56.5,30.9L56.5,33.1L52.13,33.1L49.85,33.58L47.7,33.1L46.91,35.96L44.86,33.1L43.74,37.27L42.1,33.12L40.39,37.69L39.64,33.43L37.38,38.64L36.46,33.1L35.19,43.81L33.71,33.34L32,48.4L30.6,33.62L28.7,42.09L27.54,33.18L25.94,38.14L24.46,33.36L23.42,38.38L22.04,33.1L20.28,37.49L18.9,33.1L17.46,35.96L16.02,33.1L14.53,33.58L11.88,33.1L7.5,33.1Z"
+        fill="#fff"
         stroke="#fff"
-        strokeWidth="5.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeWidth=".25"
+        strokeMiterlimit={20}
       />
+      <path d="M43.5,11.9L44.03,14.97L47.1,15.5L44.03,16.03L43.5,19.1L42.97,16.03L39.9,15.5L42.97,14.97Z" fill="#fff" />
     </svg>
   )
 }
