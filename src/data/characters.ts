@@ -27,4 +27,16 @@ export const characters: Record<CharId, Character> = {
     avatar: asset('img/portraits/mornye_avatar.webp'),
     icons: icons('mornye'),
   },
+  lucy: {
+    id: 'lucy',
+    name: '露西',
+    avatar: asset('img/portraits/lucy_avatar.webp'),
+    icons: icons('lucy'),
+  },
+  rebecca: {
+    id: 'rebecca',
+    name: '丽贝卡',
+    avatar: asset('img/portraits/rebecca_avatar.webp'),
+    icons: icons('rebecca'),
+  },
 }
