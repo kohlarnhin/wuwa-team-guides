@@ -57,7 +57,7 @@ export const ailinmo: Team = {
       {
         char: 'aemeath',
         tokens: [
-          { t: 'key', key: 'A', times: 3, label: '人形A2–4', hint: '人形普攻第2–4段' },
+          { t: 'key', key: 'A', times: 2, label: 'A3+A4', hint: '官方技能：重击二段蓄力后短按普攻接第3段，点两下即A3、A4；不打辉芒重击（0链）就打人形A2–4' },
           { t: 'key', key: 'E', enhanced: true, label: '人形强化E', hint: '人形强化技能' },
           { t: 'key', key: 'A', hold: true, enhanced: true, label: '强化重击', hint: '机兵强化重击A' },
           { t: 'key', key: 'R', label: '二段R', hint: '二段大招' },
@@ -161,6 +161,7 @@ export const ailinmo: Team = {
   },
   updatedAt: '2026-12-30',
 }
+
 
 
 
