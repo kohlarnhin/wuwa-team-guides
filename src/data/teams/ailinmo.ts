@@ -32,7 +32,8 @@ export const ailinmo: Team = {
         char: 'lynae',
         intro: true,
         tokens: [
-          { t: 'key', key: 'R', hint: '变奏入场R已亮就先R，避免E的能量溢出；R没亮就先E再R' },
+          { t: 'wait', text: '变奏命中后', hint: '变奏技能打中敌人之后再放大招，别提前按' },
+          { t: 'key', key: 'R', hint: '等变奏打中敌人再按；变奏入场R已亮就先R，避免E的能量溢出；R没亮就先E再R' },
           { t: 'key', key: 'E', hint: '变奏给100溢彩，E再给20，正好120满才能蓄力' },
           { t: 'key', key: 'A', hold: true, label: '三级蓄力', hint: '长按A蓄到三级' },
           { t: 'echo', hint: '蓄力期间或蓄满后放都行' },
@@ -88,7 +89,8 @@ export const ailinmo: Team = {
         char: 'lynae',
         intro: true,
         tokens: [
-          { t: 'key', key: 'R', hint: '变奏入场R已亮就先R，避免E的能量溢出；R没亮就先E再R' },
+          { t: 'wait', text: '变奏命中后', hint: '变奏技能打中敌人之后再放大招，别提前按' },
+          { t: 'key', key: 'R', hint: '等变奏打中敌人再按；变奏入场R已亮就先R，避免E的能量溢出；R没亮就先E再R' },
           { t: 'key', key: 'E', hint: '变奏给100溢彩，E再给20，正好120满才能蓄力' },
           { t: 'key', key: 'A', hold: true, label: '三级蓄力', hint: '长按A蓄到三级' },
           { t: 'echo', hint: '蓄力期间或蓄满后放都行' },
@@ -129,7 +131,7 @@ export const ailinmo: Team = {
     '爱弥斯变奏后点普攻直接是A3，点两下到A4再处决',
     '盯E图标，变成强化E就按（要同步率≥100且在A4后5秒内）',
     '1链以上爱弥斯：莫宁起手，辉芒重击留到R1之后打，开局别用',
-    '琳奈入场R亮就先R再E，没亮就先E再R',
+    '琳奈变奏打中敌人后再放大招；R亮先R再E，没亮先E再R',
     '琳奈蓄满自动出手，两段伤害出来再跳',
     '机兵强化重击要等炮打出去再按R2，否则会被吞',
     '怪没落地先别按F',
@@ -159,6 +161,7 @@ export const ailinmo: Team = {
   },
   updatedAt: '2026-12-30',
 }
+
 
 
 
