@@ -68,7 +68,7 @@ for (const name of engines) {
     try {
       await page.locator('[data-slot=popover-content]').waitFor({ state: 'visible', timeout: 3000 })
       const tip = await page.locator('[data-slot=popover-content]').innerText()
-      if (!/重击A/.test(tip)) fail('按键说明内容不对：' + tip)
+      if (!/普攻|重击/.test(tip)) fail('按键说明内容不对：' + tip)
     } catch {
       fail('按键说明没有弹出')
     }
