@@ -7,11 +7,11 @@ export const ailinmo: Team = {
   tagline: '约25秒一轮 · 稳定4R',
   members: ['aemeath', 'lynae', 'mornye'],
   builds: [
-    { char: 'aemeath', summary: '6链+专武', chain: '6链', weapon: '专武「永远的启明星」', energy: '115' },
+    { char: 'aemeath', summary: '3链+专武', chain: '3链', weapon: '专武「永远的启明星」', energy: '115' },
     { char: 'lynae', summary: '2链无专武', chain: '2链', weapon: '无专武', energy: '125–130' },
     { char: 'mornye', summary: '1链', chain: '1链', energy: '260' },
   ],
-  buildNote: '本攻略基于练度：爱弥斯6链+专武、琳奈2链无专武、莫宁1链。共效为参考值；约25秒一轮，矩阵2分钟稳定4R。',
+  buildNote: '本攻略基于练度：爱弥斯3链+专武、琳奈2链无专武、莫宁1链。共效为参考值；约25秒一轮，矩阵2分钟稳定4R。',
   startup: {
     title: '启动轴',
     subtitle: '莫宁起手 → 琳奈 → 爱弥斯；1链以上爱弥斯开战前脱战4秒',
@@ -158,6 +158,7 @@ export const ailinmo: Team = {
   },
   updatedAt: '2026-12-30',
 }
+
 
 
 
