@@ -39,4 +39,10 @@ export const characters: Record<CharId, Character> = {
     avatar: asset('img/portraits/rebecca_avatar.webp'),
     icons: icons('rebecca'),
   },
+  shorekeeper: {
+    id: 'shorekeeper',
+    name: '守岸人',
+    avatar: asset('img/portraits/shorekeeper_avatar.webp'),
+    icons: icons('shorekeeper'),
+  },
 }
