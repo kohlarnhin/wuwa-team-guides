@@ -5,7 +5,7 @@ import { teams } from '@/data/teams'
 export function HomePage() {
   return (
     <main className="mx-auto max-w-[1280px] px-4 sm:px-6">
-      <header className="flex items-center gap-4 pt-10 pb-8 sm:pt-14 sm:pb-10">
+      <header className="flex items-center gap-3 pt-10 pb-8 sm:pt-14 sm:pb-10">
         <SiteMark />
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 sm:text-[28px]">鸣潮配队手法</h1>
