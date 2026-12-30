@@ -49,9 +49,9 @@ export const ailinmo: Team = {
           { t: 'key', key: 'A', times: 2, label: 'A3+A4', hint: '官方技能：变奏后短按普攻直接出人形第3段，点两下即A3、A4；A4给「光翼共奏之时」5秒' },
           { t: 'key', key: 'F', label: '处决', hint: '谐度破坏（处决）；放在A4之后、R1之前' },
           { t: 'echo' },
-          { t: 'key', key: 'R', label: '一段R', hint: '一段大招' },
-          { t: 'key', key: 'A', hold: true, label: '辉芒重击', hint: '1链以上：开战前脱战4秒获得即刻响应·辉芒，R1后长按重击二段蓄力给100同步率，同时吃满buff；0链跳过这步' },
+          { t: 'key', key: 'R', label: '一段R', hint: '一段大招，放完立刻接强化E' },
           { t: 'key', key: 'E', enhanced: true, label: '机兵强化E', hint: '机兵强化技能' },
+          { t: 'key', key: 'A', hold: true, label: '辉芒重击', hint: '1链以上：开战前脱战4秒获得即刻响应·辉芒，强化E之后长按重击二段蓄力给100同步率，同时吃满buff；0链跳过这步' },
         ],
       },
       {
@@ -106,7 +106,7 @@ export const ailinmo: Team = {
           { t: 'key', key: 'A', times: 2, label: 'A3+A4', hint: '官方技能：变奏后短按普攻直接出人形第3段，点两下即A3、A4；A4给「光翼共奏之时」5秒' },
           { t: 'key', key: 'F', label: '处决', hint: '谐度破坏（处决）；放在A4之后、R1之前' },
           { t: 'echo' },
-          { t: 'key', key: 'R', label: '一段R', hint: '一段大招' },
+          { t: 'key', key: 'R', label: '一段R', hint: '一段大招，放完立刻接强化E' },
           { t: 'key', key: 'E', enhanced: true, label: '机兵强化E', hint: '机兵强化技能' },
         ],
       },
@@ -130,7 +130,7 @@ export const ailinmo: Team = {
   tips: [
     '爱弥斯变奏后点普攻直接是A3，点两下到A4再处决',
     '盯E图标，变成强化E就按（要同步率≥100且在A4后5秒内）',
-    '1链以上爱弥斯：莫宁起手，辉芒重击留到R1之后打，开局别用',
+    '一段R后立刻强化E；1链以上的辉芒重击放在这个强化E之后，开局别用',
     '琳奈变奏打中敌人后再放大招；大招结束后蓄力，蓄力期间放Q',
     '琳奈蓄满自动出手，两段伤害出来再跳',
     '机兵强化重击要等炮打出去再按R2，否则会被吞',
@@ -161,6 +161,7 @@ export const ailinmo: Team = {
   },
   updatedAt: '2026-12-30',
 }
+
 
 
 
