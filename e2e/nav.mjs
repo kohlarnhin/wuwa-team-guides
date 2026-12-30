@@ -52,8 +52,8 @@ for (const name of engines) {
       return img ? { src: img.getAttribute('src'), w: img.naturalWidth, h: img.getBoundingClientRect().height } : null
     })
     if (!mark) fail('首页缺少站点标志')
-    else if (!/mark-96\.png$/.test(mark.src) || !mark.w) fail('首页站点标志未加载：' + JSON.stringify(mark))
-    else if (mark.h < 30 || mark.h > 42) fail('首页站点标志尺寸不对：' + mark.h)
+    else if (!/mark-tile\.png$/.test(mark.src) || !mark.w) fail('首页站点标志未加载：' + JSON.stringify(mark))
+    else if (mark.h < 38 || mark.h > 50) fail('首页站点标志尺寸不对：' + mark.h)
 
     const tap = (loc) => (opts.hasTouch ? loc.tap() : loc.click())
     await tap(page.locator('[data-testid=team-card]').first())

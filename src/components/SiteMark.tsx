@@ -1,17 +1,17 @@
 import { asset } from '@/lib/asset'
 import { cn } from '@/lib/utils'
 
-/** 站点标志：鸣潮「共鸣声痕」黑色图形，透明底，与站点图标同源（public/mark-96.png） */
+/** 站点标志：App 图标式方块（近黑圆角底 + 白色共鸣声痕，public/mark-tile.png） */
 export function SiteMark({ className }: { className?: string }) {
   return (
     <img
-      src={asset('mark-96.png')}
+      src={asset('mark-tile.png')}
       alt=""
       aria-hidden="true"
-      width={96}
-      height={96}
+      width={192}
+      height={192}
       draggable={false}
-      className={cn('size-9 shrink-0 select-none object-contain', className)}
+      className={cn('size-10 shrink-0 select-none rounded-[22%] object-contain shadow-sm sm:size-12', className)}
     />
   )
 }
