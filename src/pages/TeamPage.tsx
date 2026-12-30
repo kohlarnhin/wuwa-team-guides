@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Link, Navigate, NavLink, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { CharAvatar } from '@/components/CharAvatar'
@@ -12,8 +12,7 @@ import type { Team } from '@/data/types'
 import { cn } from '@/lib/utils'
 
 type View = 'guide' | 'notes'
-type Progress = { startup: number[]; cycle: number[] }
-type AxisKey = keyof Progress
+type AxisKey = 'startup' | 'cycle'
 
 function Segmented({ team }: { team: Team }) {
   const item = ({ isActive }: { isActive: boolean }) =>
@@ -85,7 +84,7 @@ function Legend() {
         <span className="size-1 rounded-full bg-primary" />
         变奏入场
       </span>
-      <span className="text-neutral-400">· 点按键看说明，点步骤标记进度</span>
+      <span className="text-neutral-400">· 点按键看说明</span>
     </div>
   )
 }
@@ -120,26 +119,8 @@ function BuildStrip({ team }: { team: Team }) {
   )
 }
 
-function GuideView({
-  team,
-  progress,
-  toggle,
-  reset,
-}: {
-  team: Team
-  progress: Progress
-  toggle: (axis: AxisKey, i: number) => void
-  reset: (axis: AxisKey) => void
-}) {
-  const panel = (axis: AxisKey) => (
-    <RotationPanel
-      rotation={team[axis]}
-      done={progress[axis]}
-      onToggle={(i) => toggle(axis, i)}
-      onReset={() => reset(axis)}
-      className="h-full"
-    />
-  )
+function GuideView({ team }: { team: Team }) {
+  const panel = (axis: AxisKey) => <RotationPanel rotation={team[axis]} className="h-full" />
   return (
     <>
       <BuildStrip team={team} />
@@ -323,15 +304,6 @@ export function TeamPage() {
   const navigate = useNavigate()
   const team = getTeam(id)
   const view: View = /\/notes\/?$/.test(pathname) ? 'notes' : 'guide'
-  const [progress, setProgress] = useState<Progress>({ startup: [], cycle: [] })
-
-  const toggle = useCallback((axis: AxisKey, i: number) => {
-    setProgress((p) => ({
-      ...p,
-      [axis]: p[axis].includes(i) ? p[axis].filter((x) => x !== i) : [...p[axis], i],
-    }))
-  }, [])
-  const reset = useCallback((axis: AxisKey) => setProgress((p) => ({ ...p, [axis]: [] })), [])
 
   // ← / → 切换「手法 | 说明」
   useEffect(() => {
@@ -353,7 +325,7 @@ export function TeamPage() {
       <TeamBar team={team} />
       <div key={view} className="pt-1 animate-in duration-150 fade-in" data-view={view}>
         {view === 'guide' ? (
-          <GuideView team={team} progress={progress} toggle={toggle} reset={reset} />
+          <GuideView team={team} />
         ) : (
           <NotesView team={team} />
         )}

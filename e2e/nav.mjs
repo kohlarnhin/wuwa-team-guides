@@ -69,12 +69,24 @@ for (const name of engines) {
     await page.locator('[data-slot=popover-content]').waitFor({ state: 'hidden', timeout: 3000 }).catch(() => fail('按键说明无法关闭'))
     if (!page.url().includes('#/team/ailinmo') || page.url().includes('notes')) fail('点按键不应跳转页面')
 
-    // 步骤标记进度，并可重置
+    // 步骤行只是展示：不可点、无进度状态、无重置按钮
     const row = page.locator('[data-testid=step-row]:visible').first()
-    await tap(row)
-    if ((await row.getAttribute('data-state')) !== 'done') fail('点击步骤后没有标记完成')
-    await tap(page.getByRole('button', { name: /重置.*进度/ }).first())
-    if ((await row.getAttribute('data-state')) !== 'idle') fail('重置后步骤状态没有清除')
+    const rowInfo = await row.evaluate((el) => ({
+      role: el.getAttribute('role'),
+      tab: el.getAttribute('tabindex'),
+      state: el.getAttribute('data-state'),
+      cursor: getComputedStyle(el).cursor,
+    }))
+    if (rowInfo.role || rowInfo.tab !== null || rowInfo.state) fail('步骤行不应可交互：' + JSON.stringify(rowInfo))
+    if (rowInfo.cursor === 'pointer') fail('步骤行不应显示手型光标')
+    await tap(row.locator('span').first())
+    if ((await page.getByRole('button', { name: /重置/ }).count()) > 0) fail('不应出现重置按钮')
+    if (await page.locator('[data-state=done], [data-state=current]').count()) fail('不应出现步骤进度状态')
+    if (/标记进度/.test(await page.evaluate(() => document.body.innerText))) fail('不应出现「标记进度」提示')
+    if (label === 'desktop') {
+      const h = await page.evaluate(() => document.documentElement.scrollHeight)
+      if (h > 900) fail(`手法页在 1440x900 下需要滚动（高度 ${h}）`)
+    }
 
     // 站点图标
     const icon = await page.evaluate(() => document.querySelector('link[rel=icon]')?.href)
