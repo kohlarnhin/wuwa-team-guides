@@ -61,9 +61,9 @@ export const ailinmo: Team = {
           { t: 'key', key: 'E', enhanced: true, label: '人形强化E', hint: '人形强化技能' },
           { t: 'key', key: 'A', hold: true, enhanced: true, label: '强化重击', hint: '机兵强化重击A' },
           { t: 'key', key: 'R', label: '二段R', hint: '二段大招' },
-          { t: 'key', key: 'E', label: '变身机兵', hint: '技能变身机兵' },
-          { t: 'key', key: 'A', times: 2, label: '机兵A2–3', hint: '机兵普攻第2–3段' },
-          { t: 'key', key: 'E', label: '启明之音', hint: '技能：启明之音' },
+          { t: 'key', key: 'E', label: '切回机兵', hint: '二段R后按E切回机兵形态' },
+          { t: 'key', key: 'A', label: '连点普攻', hint: '一直点普攻，直到E图标变化' },
+          { t: 'key', key: 'E', label: '启明之音', hint: '图标变了按E：普通合击·启明之音，不是强化E' },
           { t: 'goto', text: '进入循环轴' },
         ],
       },
@@ -118,14 +118,14 @@ export const ailinmo: Team = {
           { t: 'key', key: 'E', enhanced: true, label: '人形强化E', hint: '人形强化技能' },
           { t: 'key', key: 'A', hold: true, enhanced: true, label: '强化重击', hint: '机兵强化重击A' },
           { t: 'key', key: 'R', label: '二段R', hint: '二段大招' },
-          { t: 'key', key: 'E', label: '变身机兵', hint: '技能变身机兵' },
-          { t: 'key', key: 'A', times: 2, label: '机兵A2–3', hint: '机兵普攻第2–3段' },
-          { t: 'key', key: 'E', label: '启明之音', hint: '技能：启明之音' },
+          { t: 'key', key: 'E', label: '切回机兵', hint: '二段R后按E切回机兵形态' },
+          { t: 'key', key: 'A', label: '连点普攻', hint: '一直点普攻，直到E图标变化' },
+          { t: 'key', key: 'E', label: '启明之音', hint: '图标变了按E：普通合击·启明之音，不是强化E' },
         ],
       },
     ],
     loopBack: '回到莫宁',
-    footer: '二段R后变身机兵打A2–3接启明之音，把同步率存到下一轮；循环比启动多一下人形A1',
+    footer: '二段R后E切回机兵，连点普攻到E图标变再按E（普通合击，不是强化E），把同步率存到下一轮；循环比启动多一下人形A1',
   },
   tips: [
     '爱弥斯变奏后点普攻直接是A3，点两下到A4再处决',
@@ -142,7 +142,7 @@ export const ailinmo: Team = {
     { title: '变奏 + R1 = 2颗星', body: '过载给1点共鸣率，流光增幅状态（变奏获得，15秒）下再额外给1点；两次光翼再给2点，凑满4点。' },
     { title: '二段R的条件', body: '处于R1后的「于此释放」状态（60秒），同步率200且共鸣率4；机兵强化重击把同步率补满。' },
     { title: '处决放在强化E前', body: '每个响应震谐干涉的角色给强化E震谐倍率+0.4，满队+1.2。0链莫宁增伤只有处决后8秒，1链20秒。' },
-    { title: '二段R后变身机兵接启明之音', body: '合击给同步率，存到下一轮，循环就不用再切人暖机。' },
+    { title: '二段R后切回机兵接启明之音', body: '二段R会清空同步率；机兵普攻和普通合击给同步率，存到下一轮，循环就不用再切人暖机。这里的E是普通合击，不是强化E。' },
     {
       title: '琳奈先R还是先E',
       body: '变奏给100溢彩，E给20，凑满120才能蓄力，两种顺序都能蓄满；区别在能量：入场R已亮先R不溢出。共效约120–140。',
@@ -154,13 +154,14 @@ export const ailinmo: Team = {
     '同步率不够100就按E，放出来是普通合击',
     '琳奈没等两段伤害就跳，丢协奏',
     '机兵重击没打出去就按R2被吞',
-    '二段R后忘记变身机兵打完启明之音',
+    '二段R后忘记切回机兵打完启明之音',
   ],
   fiveR: {
     conditions: ['首个R2需在19秒内', '爱弥斯1链、琳奈1链、莫宁3链', '共效较高：爱弥斯120–125+，琳奈130+'],
   },
   updatedAt: '2026-12-30',
 }
+
 
 
 
