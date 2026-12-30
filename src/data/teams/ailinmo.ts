@@ -49,6 +49,7 @@ export const ailinmo: Team = {
           { t: 'key', key: 'F', label: '处决', hint: '谐度破坏（处决）；放在A4之后、R1之前' },
           { t: 'echo' },
           { t: 'key', key: 'R', label: '一段R', hint: '一段大招' },
+          { t: 'key', key: 'A', hold: true, label: '辉芒重击', hint: '1链以上：开战前脱战4秒获得即刻响应·辉芒，R1后长按重击二段蓄力给100同步率，同时吃满buff；0链跳过这步' },
           { t: 'key', key: 'E', enhanced: true, label: '机兵强化E', hint: '机兵强化技能' },
         ],
       },
@@ -127,7 +128,7 @@ export const ailinmo: Team = {
   tips: [
     '爱弥斯变奏后点普攻直接是A3，点两下到A4再处决',
     '盯E图标，变成强化E就按（要同步率≥100且在A4后5秒内）',
-    '1链以上爱弥斯：送的强化重击放在R1之后，吃满buff',
+    '1链以上爱弥斯：莫宁起手，辉芒重击留到R1之后打，开局别用',
     '琳奈入场R亮就先R再E，没亮就先E再R',
     '琳奈蓄满自动出手，两段伤害出来再跳',
     '机兵强化重击要等炮打出去再按R2，否则会被吞',
@@ -158,6 +159,7 @@ export const ailinmo: Team = {
   },
   updatedAt: '2026-12-30',
 }
+
 
 
 
