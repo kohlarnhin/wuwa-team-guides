@@ -47,6 +47,13 @@ for (const name of engines) {
     await page.evaluate(() => (window.__noReload = true))
     await expectVisible(page, '[data-testid=team-card]', '首页配队卡片')
     await checkText(page, '首页')
+    const mark = await page.evaluate(() => {
+      const img = document.querySelector('header img')
+      return img ? { src: img.getAttribute('src'), w: img.naturalWidth, h: img.getBoundingClientRect().height } : null
+    })
+    if (!mark) fail('首页缺少站点标志')
+    else if (!/mark-96\.png$/.test(mark.src) || !mark.w) fail('首页站点标志未加载：' + JSON.stringify(mark))
+    else if (mark.h < 30 || mark.h > 42) fail('首页站点标志尺寸不对：' + mark.h)
 
     const tap = (loc) => (opts.hasTouch ? loc.tap() : loc.click())
     await tap(page.locator('[data-testid=team-card]').first())
@@ -91,6 +98,7 @@ for (const name of engines) {
     // 站点图标
     const icon = await page.evaluate(() => document.querySelector('link[rel=icon]')?.href)
     if (!icon) fail('缺少 favicon')
+    else if (!/\/wuwa-team-guides\/favicon-32\.png$/.test(icon)) fail('favicon 应为 favicon-32.png：' + icon)
     else if ((await page.request.get(icon)).status() !== 200) fail('favicon 加载失败：' + icon)
 
     await tap(page.getByRole('link', { name: '说明', exact: true }))
