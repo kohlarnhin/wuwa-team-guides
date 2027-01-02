@@ -1,5 +1,5 @@
 /** 角色 id，对应 public/img 下的素材文件名前缀 */
-export type CharId = 'aemeath' | 'lynae' | 'mornye' | 'lucy' | 'rebecca' | 'shorekeeper'
+export type CharId = 'aemeath' | 'lynae' | 'mornye' | 'lucy' | 'rebecca' | 'shorekeeper' | 'jinhsi' | 'zhezhi' | 'verina'
 
 /** 有技能图标的按键：A=普攻 E=共鸣技能 R=共鸣解放 F=谐度破坏(处决) */
 export type SkillKey = 'A' | 'E' | 'R' | 'F'

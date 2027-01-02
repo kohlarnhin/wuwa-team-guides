@@ -45,4 +45,22 @@ export const characters: Record<CharId, Character> = {
     avatar: asset('img/portraits/shorekeeper_avatar.webp'),
     icons: icons('shorekeeper'),
   },
+  jinhsi: {
+    id: 'jinhsi',
+    name: '今汐',
+    avatar: asset('img/portraits/jinhsi_avatar.webp'),
+    icons: icons('jinhsi'),
+  },
+  zhezhi: {
+    id: 'zhezhi',
+    name: '折枝',
+    avatar: asset('img/portraits/zhezhi_avatar.webp'),
+    icons: icons('zhezhi'),
+  },
+  verina: {
+    id: 'verina',
+    name: '维里奈',
+    avatar: asset('img/portraits/verina_avatar.webp'),
+    icons: icons('verina'),
+  },
 }
